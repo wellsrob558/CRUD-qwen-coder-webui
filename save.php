@@ -1,0 +1,26 @@
+<?php
+    $name = $_POST['name'];
+    $phone_number = $_POST['phone_number'];
+    $instagram = $_POST['instagram'];
+
+    $servername = "localhost";
+    $username = "root";
+    $password = "admin";
+    $dbname = "crrd";
+
+    $conn = new mysqli($servername, $username, $password, $dbname);
+
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+
+    $sql = "INSERT INTO users (name, phone_number, instagram) VALUES ('$name', '$phone_number', '$instagram')";
+
+    if ($conn->query($sql) === TRUE) {
+        echo "New record created successfully";
+    } else {
+        echo "Error: " . $sql . "<br>" . $conn->error;
+    }
+
+    $conn->close();
+?>
